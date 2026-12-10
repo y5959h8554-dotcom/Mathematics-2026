@@ -4,40 +4,42 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Cercle trigonométrique des angles remarquables</title>
-<meta name="claude:search" content="Outil interactif en français pour la classe de mathématiques : un cercle trigonométrique sur lequel les angles 0, π/6, π/4, π/3 et π/2 sont marqués. On fait glisser librement un point sur le cercle ; le sens du geste donne un angle positif ou négatif. La page dessine l'arc, le triangle rectangle du point, son cosinus et son sinus sur les axes. Aucun texte en dehors du titre. Cercle unité, valeurs remarquables.">
+<meta name="claude:search" content="Outil interactif en français pour la classe de mathématiques : un cercle trigonométrique sur lequel les angles 0, π/6, π/4, π/3 et π/2 sont marqués, avec leur mesure en degrés en petit. On fait glisser librement le point M sur le cercle ; le sens du geste donne un angle positif ou négatif. La page dessine l'arc, le triangle rectangle du point, son cosinus et son sinus sur les axes. Aucun texte en dehors du titre. Cercle unité, valeurs remarquables.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400&display=swap" rel="stylesheet">
 <style>
-/* Style du site (trigo-triangle, radian-cercle) : papier crème, titre Fraunces, figure sur une feuille blanche sans grille. Un seul thème. */
+/* Fond blanc, traits noirs, fort contraste pour la projection. Titre Fraunces, figure dans un cadre fin. Un seul thème. */
 :root{
-  --paper:#f4efe6; --ink:#1c2321; --line:#2b3a36; --faint:#c9c0b1;
-  --accent:#c2410c; --vert:#0e7c6b; --sheet:#fffefc;
+  --paper:#ffffff; --ink:#000000; --line:#1a1a1a; --faint:#6e6e6e;
+  --accent:#d62f00; --vert:#00695c; --sheet:#ffffff;
   color-scheme:light;
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;height:100%;overflow:hidden}
 body{background:var(--paper);color:var(--ink);font-family:"Fraunces",Georgia,serif;display:flex;flex-direction:column;user-select:none;-webkit-user-select:none}
-header{padding:18px 24px 12px;border-bottom:1px solid var(--faint)}
+header{padding:18px 24px 12px;border-bottom:2px solid var(--ink)}
 header h1{font-size:1.5rem;font-weight:600;margin:0;letter-spacing:-0.01em;white-space:nowrap}
-.stage{flex:1;min-height:0;margin:18px;background:var(--sheet);border-radius:3px;box-shadow:0 1px 2px rgba(60,50,30,.10),0 6px 22px rgba(60,50,30,.10);touch-action:none;cursor:grab}
+.stage{flex:1;min-height:0;margin:18px;background:var(--sheet);border:1.5px solid var(--ink);border-radius:3px;touch-action:none;cursor:grab}
 .stage:active{cursor:grabbing}
 .stage:focus-visible{outline:2px solid var(--vert);outline-offset:3px}
 svg{display:block;width:100%;height:100%}
-.axe{stroke:var(--line);stroke-width:1.4}
-.cercle{fill:none;stroke:var(--ink);stroke-width:2.2}
-.rayon{stroke:var(--faint);stroke-width:1.2;stroke-dasharray:3 5}
+.axe{stroke:var(--ink);stroke-width:1.8}
+.cercle{fill:none;stroke:var(--ink);stroke-width:2.8}
+.rayon{stroke:var(--faint);stroke-width:1.4;stroke-dasharray:4 5}
 .marque{fill:var(--ink)}
-.mk{font-size:23px;fill:var(--ink);text-anchor:middle}
-.mkl{stroke:var(--ink);stroke-width:1.3}
-.om{stroke:var(--ink);stroke-width:3;stroke-linecap:round}
-.tri{fill:rgba(28,35,33,.10);stroke:var(--ink);stroke-width:1.8;stroke-linejoin:round}
-.droit{fill:none;stroke:var(--ink);stroke-width:1.3}
-.arc{fill:none;stroke:var(--ink);stroke-width:2}
-.scos{stroke:var(--vert);stroke-width:6;stroke-linecap:round}
-.ssin{stroke:var(--accent);stroke-width:6;stroke-linecap:round}
-.proj{stroke:var(--line);stroke-width:1.2;stroke-dasharray:5 4;opacity:.7}
+.mk{font-size:23px;font-weight:600;fill:var(--ink);text-anchor:middle}
+.mkl{stroke:var(--ink);stroke-width:1.6}
+.dg{font-size:12px;fill:var(--line);text-anchor:start}
+.om{stroke:var(--ink);stroke-width:3.4;stroke-linecap:round}
+.tri{fill:rgba(0,0,0,.13);stroke:var(--ink);stroke-width:2;stroke-linejoin:round}
+.droit{fill:none;stroke:var(--ink);stroke-width:1.5}
+.arc{fill:none;stroke:var(--ink);stroke-width:2.4}
+.scos{stroke:var(--vert);stroke-width:7;stroke-linecap:round}
+.ssin{stroke:var(--accent);stroke-width:7;stroke-linecap:round}
+.proj{stroke:var(--line);stroke-width:1.4;stroke-dasharray:5 4}
 .pm{fill:var(--accent);stroke:var(--sheet);stroke-width:3}
+.nom{font-size:25px;font-style:italic;font-weight:600;fill:var(--ink);text-anchor:middle;paint-order:stroke;stroke:var(--sheet);stroke-width:6px;stroke-linejoin:round}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -46,8 +48,8 @@ svg{display:block;width:100%;height:100%}
 <div class="stage" id="stage" tabindex="0" role="application" aria-label="Cercle trigonométrique. Faire glisser le point sur le cercle, ou utiliser les flèches gauche et droite.">
 <svg id="svg" viewBox="-300 -300 600 600" aria-hidden="true">
   <defs>
-    <marker id="fl" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="4.5" markerHeight="4.5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#1c2321"/></marker>
-    <marker id="fa" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto"><path d="M0,1 L10,5 L0,9 z" fill="#2b3a36"/></marker>
+    <marker id="fl" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="4.5" markerHeight="4.5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#000000"/></marker>
+    <marker id="fa" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto"><path d="M0,1 L10,5 L0,9 z" fill="#000000"/></marker>
   </defs>
   <line class="axe" x1="-280" y1="0" x2="284" y2="0" marker-end="url(#fa)"/>
   <line class="axe" x1="0" y1="280" x2="0" y2="-284" marker-end="url(#fa)"/>
@@ -61,11 +63,10 @@ svg{display:block;width:100%;height:100%}
   <circle class="marque" cx="141.4" cy="-141.4" r="5.5"/>
   <circle class="marque" cx="100" cy="-173.2" r="5.5"/>
   <circle class="marque" cx="0" cy="-200" r="5.5"/>
-  <g class="mkg" data-m="0"><text class="mk" x="222" y="-14">0</text></g>
-  <g class="mkg" data-m="30"><text class="mk" x="208" y="-123">π</text><line class="mkl" x1="198" y1="-116" x2="218" y2="-116"/><text class="mk" x="208" y="-95">6</text></g>
-  <g class="mkg" data-m="45"><text class="mk" x="171" y="-175">π</text><line class="mkl" x1="161" y1="-168" x2="181" y2="-168"/><text class="mk" x="171" y="-147">4</text></g>
-  <g class="mkg" data-m="60"><text class="mk" x="121" y="-213">π</text><line class="mkl" x1="111" y1="-206" x2="131" y2="-206"/><text class="mk" x="121" y="-185">3</text></g>
-  <g class="mkg" data-m="90"><text class="mk" x="24" y="-240">π</text><line class="mkl" x1="14" y1="-233" x2="34" y2="-233"/><text class="mk" x="24" y="-212">2</text></g>
+  <g class="mkg" data-m="30"><text class="mk" x="208" y="-123">π</text><line class="mkl" x1="198" y1="-116" x2="218" y2="-116"/><text class="mk" x="208" y="-95">6</text><text class="dg" x="223" y="-112">(30°)</text></g>
+  <g class="mkg" data-m="45"><text class="mk" x="171" y="-175">π</text><line class="mkl" x1="161" y1="-168" x2="181" y2="-168"/><text class="mk" x="171" y="-147">4</text><text class="dg" x="186" y="-164">(45°)</text></g>
+  <g class="mkg" data-m="60"><text class="mk" x="121" y="-213">π</text><line class="mkl" x1="111" y1="-206" x2="131" y2="-206"/><text class="mk" x="121" y="-185">3</text><text class="dg" x="136" y="-202">(60°)</text></g>
+  <g class="mkg" data-m="90"><text class="mk" x="24" y="-240">π</text><line class="mkl" x1="14" y1="-233" x2="34" y2="-233"/><text class="mk" x="24" y="-212">2</text><text class="dg" x="39" y="-229">(90°)</text></g>
   <g id="top"></g>
 </svg>
 </div>
@@ -100,7 +101,14 @@ function dessiner(){
     g+='<path class="arc" d="M'+f(p0[0])+','+f(p0[1])+' A48,48 0 '+(Math.abs(t)>180?1:0)+' '+(t>0?0:1)+' '+f(p1[0])+','+f(p1[1])+'" marker-end="url(#fl)"/>';
   }
   document.getElementById("dyn").innerHTML=g;
-  document.getElementById("top").innerHTML='<circle class="pm" cx="'+f(cx)+'" cy="'+f(my)+'" r="10"/>';
+  /* nom du point : à l'extérieur du cercle, sauf dans le premier quadrant où se trouvent les étiquettes des angles */
+  var ux=Math.cos(rad), uy=Math.sin(rad), lx, ly;
+  if(a>=22 && a<=90){
+    var k=a<66?1:-1;                                   /* côté opposé au triangle */
+    lx=165*ux-k*25*uy; ly=165*uy+k*25*ux;
+  }else{ lx=231*ux; ly=231*uy; }
+  document.getElementById("top").innerHTML='<text class="nom" x="'+f(lx)+'" y="'+f(-ly+8)+'">M</text>'
+    +'<circle class="pm" cx="'+f(cx)+'" cy="'+f(my)+'" r="10"/>';
 
 }
 function tourner(d){
